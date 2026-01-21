@@ -67,6 +67,168 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 ## BACKEND ECOMMERCE CRUD API – TECHNICAL USAGE
 
+1. Project Requirements
+Before running the project, ensure the following are installed:
+•	PHP (compatible with Laravel)
+•	Composer
+•	MySQL
+•	Web server (Laravel built-in server or Apache/Nginx)
+•	Git (optional, for cloning)
+
+2. Project Setup
+
+2.1 Clone Repository
+git clone <repository-url>
+cd eCommerceApi
+
+2.2 Install Dependencies
+composer install
+
+2.3 Environment Configuration
+Copy the environment file:
+
+cp .env.example .env
+Update the following in .env:
+•	Database name
+•	Database username
+•	Database password
+Example:
+Code snippet
+DB_DATABASE=ecommerce_api
+DB_USERNAME=root
+DB_PASSWORD=
+
+3. Application Key
+Generate Laravel application key:
+
+php artisan key:generate
+
+4. Database Setup
+4.1 Run Migrations
+   
+php artisan migrate
+
+4.2 Seed Initial Data
+This project already has seeders at database/seeders. Seed the initial data by running:
+
+php artisan db:seed
+This will populate:
+•	Brands
+•	Outlets
+•	Products
+•	Places (e.g., Monas)
+
+4.3 SQL File
+Meanwhile, the SQL file for the query and the complete database are stored at database/sql.
+
+5. Running the Application
+Start the development server:
+
+php artisan serve
+Default base URL: http://127.0.0.1:8000
+
+6. Viewing All Registered API Routes
+To see all available routes:
+
+php artisan route:list
+This command allows interviewers to:
+•	Verify endpoint structure
+•	See HTTP methods
+•	Confirm controller usage
+•	Inspect middleware
+
+7. API Documentation (Swagger / OpenAPI)
+7.1 Generate Swagger Documentation
+
+php artisan l5-swagger:generate
+
+7.2 Open Swagger UI
+Open the following URL in a browser: http://127.0.0.1:8000/api/documentation
+From Swagger UI, interviewers can:
+•	Browse all endpoints
+•	Read endpoint descriptions
+•	View parameters and response schemas
+•	Execute API requests directly
+
+8. Core API Endpoints Overview
+8.1 CRUD Endpoints
+Available for: Brands, Outlets, Products, and Places. Each supports:
+•	Create
+•	Read
+•	Update
+•	Delete
+
+9. Distance Report Endpoints
+9.1 Distance Report for All Brands
+•	Endpoint: GET /api/brands/report/distance/{place}
+•	Optional Query Parameters: ?sort=asc | desc
+•	Example: http://127.0.0.1:8000/api/brands/report/distance/Monas?sort=desc
+
+9.2 Distance Report for a Specific Brand
+•	Endpoint: GET /api/brands/{brandId}/report/distance/{place}
+•	Example: http://127.0.0.1:8000/api/brands/1/report/distance/Monas
+
+10. Distance Calculation Explanation
+•	Distance is calculated using the Haversine Formula.
+•	Calculation is executed directly in SQL.
+•	Results are returned in kilometers (distance_km).
+
+This approach:
+•	Improves performance
+•	Allows direct sorting by distance
+•	Avoids unnecessary PHP-side computation
+
+11. Sorting Behavior
+Sorting is applied at the database level. Supported values:
+•	asc → nearest outlets first
+•	desc → farthest outlets first
+•	Invalid values automatically default to asc.
+
+12. Caching Behavior
+Distance reports are cached to improve performance.
+
+12.1 What Is Cached
+•	Distance report results
+•	Based on place, brand, and sort order
+
+12.2 Cache Duration
+•	60 seconds
+
+12.3 Cache Benefits
+•	Reduced database load
+•	Faster repeated API responses
+•	Optimized reporting queries
+
+13. Error Handling
+Common responses:
+•	404 Not Found → Place or Brand not found
+•	Validation errors → Missing or invalid parameters
+•	Laravel’s firstOrFail() ensures data consistency.
+
+14. Recommended Testing Flow
+1.	Run php artisan route:list
+2.	Open Swagger UI
+3.	Test CRUD endpoints
+4.	Test distance report endpoints
+5.	Change sort order
+6.	Repeat request to observe caching behavior
+7.	Inspect SQL based distance results
+
+15. Code Structure Overview
+Plaintext
+app/
+ ├── Http/
+ │    └── Controllers/
+ ├── Services/
+ ├── Models/
+ ├── Database/
+ └── Routes/
+Key logic resides in:
+•	Controllers → Request handling
+•	Services → Business logic and Distance computation
+•	Models → SQL and Data Fetching
+
+
 
 ## BACKEND ECOMMERCE CRUD API – Documentation
 ## 1. Project Overview
