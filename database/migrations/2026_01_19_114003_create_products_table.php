@@ -12,10 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('productId');
 
-            $table->foreignId('brand_id')
-                ->constrained()
+            $table->unsignedBigInteger('brandId');
+            $table->foreign('brandId')
+                ->references('brandId')   // match PK column name
+                ->on('brands')            // match table name
                 ->cascadeOnDelete();
 
             $table->string('name');
