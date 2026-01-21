@@ -206,13 +206,13 @@ Common responses:
 •	Laravel’s firstOrFail() ensures data consistency.
 
 14. Recommended Testing Flow
-1.	Run php artisan route:list
-2.	Open Swagger UI
-3.	Test CRUD endpoints
-4.	Test distance report endpoints
-5.	Change sort order
-6.	Repeat request to observe caching behavior
-7.	Inspect SQL based distance results
+•   Run php artisan route:list
+•   Open Swagger UI
+•   Test CRUD endpoints
+•   Test distance report endpoints
+•   Change sort order
+•   Repeat request to observe caching behavior
+•   Inspect SQL based distance results
 
 15. Code Structure Overview
 Plaintext
@@ -223,6 +223,7 @@ app/
  ├── Models/
  ├── Database/
  └── Routes/
+
 Key logic resides in:
 •	Controllers → Request handling
 •	Services → Business logic and Distance computation
